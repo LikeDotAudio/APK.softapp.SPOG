@@ -148,3 +148,11 @@ A subscription filter whose first level has a dot (`APK.audio`) goes to the brok
 | `DEPLOY_DIFF_BASE`, `DEPLOY_DIFF_HEAD` | upload only the Routes files that changed in this range; head default `HEAD` | `SETUP/deploy.py:115` |
 | `SPOG_SMOKE_URLS` | comma list of sites for `npm run smoke`; default `https://spog.like.audio/` | `SETUP/smoke.mjs:13` |
 | `.apk.deploy.ini` | the `SPOG_*` slots of the secrets file that give the FTP, stamp and runtime values | `.apk.deploy.ini` |
+
+## Names in the source that are not contracts
+
+The source holds these names. Each one is not a contract, for the reason given.
+
+| Name | File and line | Why |
+|---|---|---|
+| `APK.audio/System/Protocols/visa/Device/DMM/34401A/DevttyUSB0` | `src/editors/instrument/data.ts:41` | comment only: example in a doc comment; instance of pattern `APK.audio/System/Protocols/<protocol>/Device/<family>/<model>/<Dev>` |
