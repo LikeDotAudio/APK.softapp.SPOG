@@ -120,3 +120,31 @@ Broker order: `?mqtt=`, `localStorage.twistMqtt`, `SPOG_CONFIG.broker`, then `/m
 | `Docker/dist.Dockerfile` | Stage `dist` is the served tree |
 | Deploy env | `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `FTP_PORT`, `TWIST_MQTT_HOST`, `TWIST_MQTT_PORT`, `TWIST_MQTT_USER`, `TWIST_MQTT_PASS`, `SPOG_BROKER`, `SPOG_BUS_KEY` (`SETUP/deploy/env.py`) |
 | `display.json` | OS tile `SPOG`, app `SPOG/index.htm` |
+
+## Bench instrument topics (editor `instrument`)
+
+| Item | Contract | Direction | Kept at |
+|---|---|---|---|
+| `APK.audio/System/Protocols/<protocol>/Device/<family>/<model>/<Dev>` | the device prefix of a twist (`instrument.prefix`); the recorder key is `<protocol>/<family>/<model>/<Dev>` | | `src/model/destinations.ts:16`, `src/editors/instrument/data.ts:43` |
+| `<prefix>/Reading/#` | one row for each message that has a `value`; `unit` is optional | subscribe | `src/editors/instrument/data.ts:55` |
+| `APK.audio/System/Captures/Rig/<device>` | retained traces `{device, ts, rig: {…}}` | subscribe | `src/editors/instrument/data.ts:50` |
+
+A subscription filter whose first level has a dot (`APK.audio`) goes to the broker as written. Other filters are below `SPOG/` (`src/platform/mqtt/external-subs.ts`).
+
+## Public web services
+
+| Request | Use | Kept at |
+|---|---|---|
+| `https://geocoding-api.open-meteo.com/v1/search` | find a place for the weather view | `src/ui/weather/net.ts:10` |
+| `https://api.open-meteo.com/v1/forecast` | the forecast | `src/ui/weather/net.ts:11` |
+
+## Deploy and smoke test options
+
+| Item | Effect | Kept at |
+|---|---|---|
+| `SETUP/deploy.py --all` (`-a`, `full`) | send all Routes files | `SETUP/deploy.py:79` |
+| `--fresh`, `--force-upload`, `--no-build`, `--no-clean` | mirror, send again, skip the build, keep old files | `SETUP/deploy.py:80-86` |
+| `--next` | publish to `index.next.html`; keep the live page | `SETUP/deploy.py:90` |
+| `DEPLOY_DIFF_BASE`, `DEPLOY_DIFF_HEAD` | upload only the Routes files that changed in this range; head default `HEAD` | `SETUP/deploy.py:115` |
+| `SPOG_SMOKE_URLS` | comma list of sites for `npm run smoke`; default `https://spog.like.audio/` | `SETUP/smoke.mjs:13` |
+| `.apk.deploy.ini` | the `SPOG_*` slots of the secrets file that give the FTP, stamp and runtime values | `.apk.deploy.ini` |
