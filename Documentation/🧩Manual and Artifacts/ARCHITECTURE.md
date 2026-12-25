@@ -77,10 +77,10 @@ click twist → app/editor-dispatch.ts → editors/registry.ts match → app/con
 | Area | Files |
 |---|---|
 | Pure domain | `domain/routing-core` (graph, faults, tally, `stripOrder`), `domain/timer-core`, `domain/test-tone`, `domain/tsg`, `domain/test-card` (ident, shapes, types) |
-| Console shell | `ui/console/` (91 files: footer, destinations, matrix DnD, helix, captains-log*, timeline, colour engine, router-view, fixtures) |
+| Console shell | `ui/console/` (102 non-test files: footer, destinations, matrix DnD, helix, captains-log*, timeline, colour engine, router-view, fixtures) |
 | Sources panel | `ui/sources/` (panel, pools, gang cells, format) |
 | Shared painters | `ui/test-card/` (test frame + wall ticker), `ui/clock-faces/` (CLOCK + TIMER wall clock; the TIME.clockFaces submodule, read through its `ALL_FACES` list — a second checkout of the repo the root mounts at `Softapps/TIME/TIME.clockFaces`, kept on one commit with `npm run check:clock-faces`), `ui/weather/` (forecast data + strip, used by the Graphics Engine) |
-| Editors | `editors/<name>/index.ts` — 27 folders, auto-registered; editors never import editors |
+| Editors | `editors/<name>/index.ts` — 28 folders, auto-registered; editors never import editors |
 | Discovered layer | `ui/console/discovered-*.ts`: `-types` (shapes, roots), `-groups` (classes, folders, `classify`), `-meters` (`matchMeters` from the BIM library), `-bim` (its fetch), `-class` (`classOf`), `-layer` (`buildLayer`, re-exports all) |
 | Simulator | `platform/sim/`: `sim-model.ts` (pure: a Routes file → a `DeviceManifest` — inputs ONLINE / GAIN / MUTE, outputs STATUS / LEVEL / FORMAT / TALLY — and one `tick`), `simulator.ts` (walks Routes/Sources, Destinations, Talent through `listDirectory`/`fetchJSON`, drafts included, skips `090_Discovered`; feeds `platform/device/receiver`; 4 Hz). On by default, local to the console; `?sim=off` / `spog.sim=off` |
 | Front panels | `ui/console/discovered-gui.ts` + `-gui-match.ts`: a discovered device whose panel has a command and pages (or a VISA instrument with a model) leads its tab with the Touch Panel Builder's `run.html` (`runnerUrl`, `?panelrunner=`), FULL SCREEN / NEW WINDOW / OS CONSOLE; panel matches are cached (`normOf`, `panelOf`) and never made through an IP-named device |
@@ -91,7 +91,7 @@ click twist → app/editor-dispatch.ts → editors/registry.ts match → app/con
 
 ## Tests
 
-`npm test` runs vitest over `src/**/*.test.ts` and `test/**/*.test.ts` (34 files: routing-core,
+`npm test` runs vitest over `src/**/*.test.ts` and `test/**/*.test.ts` (74 files: routing-core,
 timer-core, wire, throttle, merge, vision-mixer, multiviewer auto-gfx, captains-log
 reroute/persist, the bus key + local-first broker + own-root subscription
 (`runtime-key.test.ts`), `schema.js` against `schema.proto` (`schema.test.ts`), the dev API role
