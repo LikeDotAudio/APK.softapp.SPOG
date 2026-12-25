@@ -156,3 +156,37 @@ The source holds these names. Each one is not a contract, for the reason given.
 | Name | File and line | Why |
 |---|---|---|
 | `APK.audio/System/Protocols/visa/Device/DMM/34401A/DevttyUSB0` | `src/editors/instrument/data.ts:41` | comment only: example in a doc comment; instance of pattern `APK.audio/System/Protocols/<protocol>/Device/<family>/<model>/<Dev>` |
+
+## More browser storage keys
+
+| Key | Holds | Kept at |
+|---|---|---|
+| `spog.prefs.v1` | console preferences; replaces `twist.chirality`, `twist.colour`, `twist:authoring:on`, which are read once and removed | `src/platform/prefs.ts:40`, `:68` |
+| `spog.counters.v1` | counters | `src/platform/prefs.ts:45` |
+| `spog.session.role`, `spog.session.operator` (sessionStorage) | role and operator of the tab | `src/platform/auth.ts:27`, `:37` |
+| `spog.merge.cfg` | merge settings | `src/platform/merge/manager.ts:25` |
+| `spog.clockFloat.v1` | floating clocks | `src/ui/console/clock-float.ts:19` |
+| `spog.gfx.onair.<production>` | on-air graphics | `src/platform/gfx-monitor.ts:52` |
+| `spog.prompter.<twist slug>` | prompter script | `src/editors/prompter/prompter-controller.ts:16` |
+| `twistBusKey` | bus key for payload encryption | `src/platform/mqtt/crypto.ts:16` |
+| `twist:routes:draft:<url>` | unsaved route edits | `src/platform/routes-store.ts:15` |
+| `twist.vm.state.<twist>`, `twist.vm.layout.<twist>`, `twist.vm.layout_presets`, `twist.vm.scenes.<twist>`, `twist.vm.prefs`, `twist.vm.preroute.view`, `twist.vm.mvAutoGfx`, `twist.vm.mvAutoGfxReserve` | vision mixer and multiviewer | `src/editors/vision-mixer/`, `src/editors/multi-viewer/auto-gfx.ts:22` |
+| `tsg:<production>:<twist>` | test signal generator | `src/domain/tsg/index.ts:16` |
+| `twistClockLayouts`, `twistTimerWallClock` | clock layouts, timer wall clock | `src/editors/clock/layouts.ts:54`, `src/editors/timer/wall-clock.ts:43` |
+| `twist-tutorial-dismissed` | tutorial closed | `src/ui/console/academy-content.ts:8` |
+
+A seat export is `{kind: "spog-seat", exportedAt, keys}`; the type also names the older `twist-seat`. A preference change sends the DOM event `prefs-change` with the preferences as `detail`. It takes only keys that match `SEAT_KEY_PREFIXES`, and an import writes only those (`src/platform/prefs.ts:44`, `:135`).
+
+## Frame host
+
+When the console runs in a frame, it uses `window.parent.mqtt` if the parent is on the same origin (`src/platform/mqtt/mqtt-load.ts:31`).
+
+`twist-mqtt-tree.html` is a separate broker tree page. It reads `?mqtt=` and `twistMqtt`, `twistMqttPort` (default 9001), `twistMqttUser`, `twistMqttPass` (`twist-mqtt-tree.html:59`).
+
+## Audit coverage
+
+This repository has more than 500 first-party TypeScript files. This audit did **not** read them line by line.
+
+Checked by pattern search over `src/**/*.ts` (tests, vendored code and the `clock-faces` submodule excluded): browser storage keys, `postMessage` and message handlers, `fetch` and WebSocket targets, URL and hash parameters, and the lines in `src/platform/prefs.ts` and `mqtt-load.ts` named above.
+
+Not read: the bodies of all other files in `src/`, `server/`, `SETUP/`, `scripts/`, `test/`, `Docker/` and `Routes/` data. Entries above that section come from earlier passes and were not checked again.
